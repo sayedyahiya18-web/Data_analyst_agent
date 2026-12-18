@@ -1,0 +1,23 @@
+# Optional production-style infrastructure. The platform runs without any of these
+# (SQLite + in-process jobs); start them and set the matching variables in backend/.env:
+#   DATABASE_URL=postgresql+psycopg2://adip:adip@localhost:5432/adip
+#   REDIS_URL=redis://localhost:6379/0
+#   MLFLOW_TRACKING_URI=http://localhost:5000
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: adip
+      POSTGRES_PASSWORD: adip
+      POSTGRES_DB: adip
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    command: mlflow server --host 0.0.0.0 --port 5000
+    ports: ["5000:5000"]
+volumes:
+  pgdata:
